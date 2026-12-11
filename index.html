@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AccessReady | Khushi Sahu’s UX Portfolio</title>
+<style>
+:root{color-scheme:light;--ink:#24213c;--muted:#57536c;--accent:#44269d;--line:#ded9ed;--paper:#f8f7fc;--mint:#e3f5e9;--gold:#ffefc5}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+a{color:var(--accent)}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.bar,main,footer{max-width:1180px;margin:auto;padding-inline:24px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:15px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-weight:850;font-size:23px;letter-spacing:-.045em;text-decoration:none}
+.mark{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--accent);color:white;font-size:23px}
+.skip{position:absolute;top:8px;left:12px;transform:translateY(-180%);background:white;padding:10px;z-index:3}.skip:focus{transform:none}
+main{padding-block:28px 52px}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.12;letter-spacing:-.04em}h1{font-size:clamp(35px,5.6vw,69px)}h2{font-size:clamp(23px,3.5vw,35px)}h3{font-size:23px}p{margin-top:10px}
+.muted{color:var(--muted)}
+.hero{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:24px;min-height:330px;overflow:hidden;background:#23174d;color:#fff;padding:clamp(24px,5vw,56px);border-radius:26px}
+.hero p{max-width:430px;color:#e8dffa;font-size:18px}.hero h1 span{color:#d5c5ff}
+.hero-art{position:relative;height:240px;isolation:isolate;display:grid;place-items:center}
+.hero-art::before{content:"";position:absolute;inset:3% 6%;background:#ad92ff;border-radius:52% 48% 32% 45%;transform:rotate(-16deg);z-index:-1}
+.hero-art::after{content:"";position:absolute;right:1%;top:2%;width:72px;aspect-ratio:1;border:12px solid #fbe7a9;border-radius:50%;z-index:-1}
+.ticket{width:min(220px,78%);background:#fff9ea;color:#292044;border-radius:17px;padding:20px;transform:rotate(-8deg);box-shadow:0 18px 28px #190e4455}.ticket strong{font-size:23px;display:block;line-height:1.1}.ticket .mock-feature{display:block;margin-top:9px;font-size:13px}.ticket .mock-feature:first-of-type{border-top:1px dashed #a69abd;padding-top:9px}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;margin-top:28px;align-items:start}
+.panel,.event{background:white;border:1px solid var(--line);border-radius:18px;padding:22px}
+.filters h2{font-size:23px}.filters p{color:var(--muted);font-size:14px}
+fieldset{min-width:0;border:0;padding:0;margin:16px 0 10px}.filters legend{font-weight:700;margin-bottom:5px}
+.filter-option{display:flex;gap:9px;align-items:center;min-height:44px;cursor:pointer}.filter-option input{accent-color:var(--accent);width:20px;height:20px;margin:0;flex:none}
+.results-heading{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.results-heading p{margin:0}.search-label{display:block;margin:14px 0;font-weight:650}
+input[type=search],select,textarea{display:block;width:100%;min-height:46px;border:1px solid #807797;border-radius:10px;padding:10px;margin-top:5px;font:inherit;color:inherit;background:#fff}
+.cards{display:grid;gap:12px}
+.event{display:grid;grid-template-columns:65px minmax(0,1fr) auto;gap:16px;align-items:center;box-shadow:0 4px 14px #2e1d6110}
+.date{display:grid;align-content:center;min-height:66px;text-align:center;background:#eae2fd;color:#422685;border-radius:12px;padding:6px;font-size:13px;font-weight:750}.date strong{font-size:26px;line-height:1.12}.event:nth-child(2) .date{background:#ffeed1;color:#56360e}.event:nth-child(3) .date{background:#e0f4e8;color:#174b36}
+.event p{margin-top:5px}.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.tag{display:inline-block;padding:4px 9px;border-radius:20px;background:var(--mint);color:#154533;font-size:13px;font-weight:700}.tag.ask{background:var(--gold);color:#593912}
+button{font:inherit;font-weight:700;min-height:44px;border-radius:10px;padding:8px 14px;background:var(--accent);color:white;border:1px solid var(--accent);cursor:pointer}
+button:hover{background:#301b75}button.secondary{color:var(--accent);background:#fff;border-color:#bdb0d8}button.secondary:hover{background:#f0e9ff}
+:focus-visible{outline:3px solid #1559ab;outline-offset:4px}
+.wide{max-width:770px;margin-inline:auto}.wide>*+*{margin-top:17px}.wide h1{font-size:clamp(34px,6vw,55px)}.wide .panel h2{font-size:25px}
+.detail-intro{background:#eee7fd;border-radius:22px;padding:clamp(20px,4vw,38px)}.detail-intro h1{margin-top:7px}
+.access-list{list-style:none;padding:0;margin:16px 0}.access-list li{padding:13px 0;border-top:1px solid var(--line)}.access-list p{margin-top:4px}.access-line{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.field{display:block;font-weight:750;margin-top:16px}textarea{min-height:120px;resize:vertical}.counter{font-size:14px;text-align:right}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.user-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.status-box{background:#eee7fd;padding:20px;border-radius:16px}.status-box p:first-child{margin:0}
+footer{padding-block:14px 26px;color:var(--muted);font-size:14px}
+@media(max-width:790px){.hero-art{height:200px}.layout{grid-template-columns:205px minmax(0,1fr)}.event{grid-template-columns:55px minmax(0,1fr);gap:12px}.event button{grid-column:2;justify-self:start}}
+@media(max-width:620px){.bar,main,footer{padding-inline:16px}main{padding-top:16px}.hero{min-height:0;grid-template-columns:1fr;padding:26px 22px;gap:12px}.hero-art{height:132px}.hero-art::before{inset:2% 13%}.hero-art::after{right:12%;width:45px;border-width:8px}.ticket{padding:11px 15px}.ticket strong{font-size:17px}.ticket .mock-feature{margin-top:4px}.ticket .mock-feature:first-of-type{padding-top:5px}.layout{grid-template-columns:1fr;gap:20px}.filters fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:9px}.panel,.event{padding:16px}}
+@media(max-width:360px){.bar>span{display:none}.filters fieldset{grid-template-columns:1fr}}
+
+.portfolio-nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.portfolio-nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:700;text-underline-offset:4px}
+.case-hero .eyebrow{font-size:14px;font-weight:750;margin:0 0 12px}
+.case-hero h1{font-size:clamp(36px,5.4vw,65px)}
+.case-hero .actions{margin-top:22px}
+.case-hero button{background:#fff;color:#34216a;border-color:#fff}
+.case-hero button:hover{background:#eae2ff}
+.case-flow{display:grid;gap:8px;list-style:none;margin:0;padding:18px;background:#f6f0ff;color:var(--ink);border-radius:18px}
+.case-flow li{display:flex;gap:10px;align-items:center;font-weight:650;padding:10px 12px;background:white;border-radius:10px}
+.case-flow span{background:#e9dffc;padding:2px 8px;border-radius:5px;color:#452888}
+.case-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0 0}
+.case-grid .panel h3{font-size:21px}
+.case-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0 0;padding:16px 22px;background:#eee7fd;border-radius:16px}
+.case-meta dt{font-weight:750}.case-meta dd{margin:2px 0 0}
+.case-section{margin-top:30px}.case-section>p{max-width:72ch}
+.case-demo{margin-top:23px}.case-demo h2{font-size:25px}
+@media(max-width:690px){.case-grid,.case-meta{grid-template-columns:1fr}.case-hero{grid-template-columns:1fr}.case-flow{display:none}.portfolio-nav{gap:10px}}
+@media(max-width:420px){.bar{flex-wrap:wrap}.portfolio-nav a{font-size:14px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"><a class="brand" href="#case-study"><span class="mark" aria-hidden="true">↗</span>AccessReady</a><nav class="portfolio-nav" aria-label="Project navigation"><a href="#case-study">Case study</a><a href="#events">Prototype</a></nav></div></header>
+<main id="main" tabindex="-1">
+<section id="case-study">
+<div class="hero case-hero">
+<div>
+<p class="eyebrow">Khushi Sahu · UX portfolio</p>
+<h1 tabindex="-1">AccessReady<br><span>Campus events with clearer access information</span></h1>
+<p>A responsive prototype that helps students check what an event can accommodate and ask about what’s missing.</p>
+<div class="actions"><button type="button" data-demo>Try the interactive prototype</button></div>
+</div>
+<ol class="case-flow" aria-label="Prototype walkthrough">
+<li><span>1</span> Find an event</li>
+<li><span>2</span> Check access details</li>
+<li><span>3</span> Review an accommodation request</li>
+</ol>
+</div>
+<dl class="case-meta">
+<div><dt>Project</dt><dd>Self-directed UX concept</dd></div>
+<div><dt>Focus</dt><dd>Interaction design and accessibility</dd></div>
+<div><dt>Deliverable</dt><dd>Interactive HTML, CSS, and JavaScript prototype</dd></div>
+</dl>
+<section class="case-section" aria-labelledby="case-problem">
+<h2 id="case-problem">The design problem</h2>
+<p>A student may be able to find out when and where a campus event takes place while still being unsure whether they can attend. This concept tests a specific question: can a student tell what the organizer has confirmed and what they still need to ask about?</p>
+</section>
+<section class="case-section" aria-labelledby="case-decisions">
+<h2 id="case-decisions">Three design decisions</h2>
+<div class="case-grid">
+<article class="panel"><h3>Filter by confirmed features</h3><p>If a student selects step-free entry, results include only events where the organizer has confirmed it. The event details explain the route.</p></article>
+<article class="panel"><h3>Make uncertainty visible</h3><p>“Ask organizer” appears next to features with missing information. Text labels carry the meaning so it stays clear without relying on color.</p></article>
+<article class="panel"><h3>Let users review the request</h3><p>The review screen shows the event, accommodation, and message. Students can edit the draft without re-entering it. The form asks what would help them attend.</p></article>
+</div>
+</section>
+<section class="case-section" aria-labelledby="case-validation">
+<h2 id="case-validation">Validation plan</h2>
+<p>Ask students with relevant access needs to find a step-free workshop and request a seat near the front. Observe whether they correctly distinguish confirmed access from missing information, complete the request unaided, and can correct an error during review. Usability sessions are pending. The event data and submission are simulated.</p>
+</section>
+<section class="panel case-demo" aria-labelledby="demo-title">
+<h2 id="demo-title">Walk through a request</h2>
+<p>Open <strong>Design for Everyone</strong>. Check the step-free route, ask about a seat near the front, then edit the message from the review screen.</p>
+<div class="actions"><button type="button" data-demo>Open event explorer</button></div>
+</section>
+</section>
+<section id="events" hidden>
+<div class="hero">
+<div><h1 tabindex="-1">Find your next<br><span>campus event.</span></h1><p>Check access details before you go, from step-free entry to live captions and quiet spaces.</p></div>
+<div class="hero-art" aria-hidden="true"><div class="ticket"><strong>Design for Everyone</strong><span class="mock-feature">✓ Step-free entry</span><span class="mock-feature">? Ask about seating</span></div></div>
+</div>
+<div class="layout">
+<aside class="panel filters" aria-labelledby="filter-title">
+<h2 id="filter-title">Accessibility filters</h2>
+<p>Shows events with every selected feature confirmed.</p>
+<fieldset id="filters"><legend>Select features</legend></fieldset>
+<button class="secondary" id="clear" type="button">Clear filters</button>
+</aside>
+<section aria-labelledby="results-title">
+<div class="results-heading"><h2 id="results-title">Upcoming events</h2><p class="muted" id="count" role="status"></p></div>
+<label class="search-label" for="search">Search events<input id="search" type="search" placeholder="Event name or venue"></label>
+<div class="cards" id="results"></div>
+</section></div>
+</section>
+<section class="wide" id="details" hidden>
+<button class="secondary back" id="back-events">← All events</button>
+<div class="detail-intro"><p class="muted" id="detail-date"></p><h1 id="detail-title" tabindex="-1"></h1><p id="detail-location"></p><p id="detail-description"></p></div>
+<section class="panel"><h2>Accessibility at this event</h2><ul id="access-list" class="access-list"></ul><button id="open-request">Request an accommodation</button></section>
+</section>
+<section class="wide" id="request" hidden>
+<button class="secondary back" id="back-details">← Event details</button>
+<h1 tabindex="-1">Request an accommodation</h1>
+<p id="request-event"></p>
+<form class="panel" id="request-form">
+<p class="muted">Use fictional details. This demo previews a private request to the event organizer.</p>
+<label class="field" for="need">Accommodation</label>
+<select id="need" required><option value="">Choose an accommodation</option></select>
+<label class="field" for="note">What would help you attend?</label>
+<p id="note-help" class="muted">Describe what you need at the event, such as a seat near the front. No medical details are needed.</p>
+<textarea id="note" required maxlength="400" aria-describedby="note-help"></textarea>
+<p class="counter muted" id="note-count">0 / 400 characters</p>
+<div class="actions"><button type="submit">Review request</button></div>
+</form>
+</section>
+<section class="wide" id="review" hidden>
+<h1 tabindex="-1">Review your request</h1>
+<p>Check the event and accommodation before confirming this demo request.</p>
+<div class="status-box"><p><strong id="review-event"></strong></p><p id="review-need"></p><p class="user-text" id="review-note"></p></div>
+<div class="actions"><button id="confirm">Confirm demo request</button><button class="secondary" id="edit-request">Edit request</button></div>
+</section>
+<section class="wide" id="confirmation" hidden>
+<h1 tabindex="-1">Demo request complete</h1>
+<p>The request was simulated. Your details were not sent.</p>
+<div class="status-box"><p><strong id="confirmation-event"></strong></p><p id="confirmation-need"></p><p id="confirmation-note" class="user-text"></p></div>
+<button class="secondary" id="finish">Back to events</button>
+</section>
+</main>
+<footer>AccessReady · UX portfolio prototype with fictional campus events</footer>
+<script>
+const features = ['Step-free entry', 'Accessible seating', 'Live captions', 'Quiet space'];
+const events = [
+  { title:'Design for Everyone', day:'14', month:'Oct', time:'2:00–3:30 p.m.', location:'Innovation Lab, Student Centre', description:'A hands-on workshop about designing everyday services for a wider range of people.', access:['Step-free route via the east entrance and lift.', null, 'Live captions are available on the presentation screen.', null] },
+  { title:'Student Film Night', day:'16', month:'Oct', time:'6:00–8:00 p.m.', location:'Arts Hall, Studio 1', description:'A showcase of short films made by students across campus.', access:['Step-free entrance from the main courtyard.', 'Wheelchair spaces and companion seating are available in the first row.', null, 'The foyer lounge is available as a quiet space.'] },
+  { title:'Careers Panel', day:'20', month:'Oct', time:'11:00 a.m.–noon', location:'Library, Seminar Room 2', description:'Recent graduates share how they found their first roles and answer audience questions.', access:[null, 'Reserved aisle seating is available on request.', 'Live captions are available on the presentation screen.', null] }
+];
+const get = id => document.getElementById(id);
+const screens = ['case-study','events','details','request','review','confirmation'];
+let activeEventIndex = 0;
+function element(tag, value, className = '') {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  if (className) node.className = className;
+  return node;
+}
+function navigate(screen, focusTarget) {
+  screens.forEach(id => { get(id).hidden = id !== screen; });
+  window.scrollTo(0, 0);
+  (focusTarget || get(screen).querySelector('h1')).focus();
+}
+features.forEach((feature, index) => {
+  const label = element('label', '', 'filter-option');
+  const input = element('input', '');
+  input.type = 'checkbox';
+  input.value = index;
+  label.append(input, document.createTextNode(feature));
+  get('filters').append(label);
+  get('need').append(element('option', feature));
+});
+get('need').append(element('option', 'Other accommodation'));
+function renderEvents() {
+  const selected = [...get('filters').querySelectorAll(':checked')].map(input => Number(input.value));
+  const query = get('search').value.trim().toLowerCase();
+  const matches = events.map((event, index) => ({event, index})).filter(({event}) =>
+    selected.every(index => event.access[index]) &&
+    [event.title, event.location].some(value => value.toLowerCase().includes(query))
+  );
+  get('count').textContent = matches.length === 1 ? '1 event' : `${matches.length} events`;
+  get('results').replaceChildren();
+  if (!matches.length) {
+    const empty = element('div', '', 'panel');
+    empty.append(element('h3', 'No matching events'), element('p', 'Try a different search or remove an accessibility filter.'));
+    const reset = element('button', 'Reset search and filters', 'secondary');
+    reset.style.marginTop = '12px';
+    reset.onclick = () => {
+      get('search').value = '';
+      clearFilters();
+      get('search').focus();
+    };
+    empty.append(reset);
+    get('results').append(empty);
+  }
+  matches.forEach(({event,index}) => {
+    const card = element('article','','event');
+    const date = element('div','','date');
+    date.setAttribute('aria-hidden','true');
+    date.append(element('span',event.month),element('strong',event.day));
+    const content = element('div','');
+    content.append(element('h3',event.title),element('p',`${event.day} ${event.month} · ${event.time} · ${event.location}`,'muted'));
+    const tags = element('div','','tags');
+    event.access.forEach((note,i) => { if (note) tags.append(element('span',features[i],'tag')); });
+    content.append(tags);
+    const button = element('button','View details','secondary');
+    button.id = `event-${index}`;
+    button.setAttribute('aria-label',`View details for ${event.title}`);
+    button.onclick = () => {
+      if (activeEventIndex !== index) {
+        get('request-form').reset();
+        get('note').setCustomValidity('');
+        updateCount();
+      }
+      activeEventIndex = index;
+      renderDetails();
+      navigate('details');
+    };
+    card.append(date,content,button);
+    get('results').append(card);
+  });
+}
+function renderDetails() {
+  const event = events[activeEventIndex];
+  get('detail-title').textContent = event.title;
+  get('detail-date').textContent = `${event.day} ${event.month} · ${event.time}`;
+  get('detail-location').textContent = event.location;
+  get('detail-description').textContent = event.description;
+  get('access-list').replaceChildren();
+  event.access.forEach((note,index) => {
+    const item = element('li','');
+    const heading = element('div','','access-line');
+    heading.append(element('strong',features[index]),element('span',note ? 'Confirmed by organizer' : 'Ask organizer',note ? 'tag' : 'tag ask'));
+    item.append(heading,element('p',note || 'The organizer has not confirmed this feature.','muted'));
+    get('access-list').append(item);
+  });
+}
+get('filters').onchange = renderEvents;
+get('search').oninput = renderEvents;
+function clearFilters() {
+  get('filters').querySelectorAll('input').forEach(input => { input.checked = false; });
+  renderEvents();
+}
+get('clear').onclick = clearFilters;
+get('back-events').onclick = () => navigate('events',get(`event-${activeEventIndex}`));
+get('back-details').onclick = () => navigate('details',get('open-request'));
+get('open-request').onclick = () => {
+  get('request-event').textContent = events[activeEventIndex].title;
+  navigate('request');
+};
+function updateCount() {
+  get('note-count').textContent = `${get('note').value.length} / 400 characters`;
+}
+get('note').oninput = () => {
+  get('note').setCustomValidity('');
+  updateCount();
+};
+get('request-form').onsubmit = event => {
+  event.preventDefault();
+  const note = get('note').value.trim();
+  if (!note) {
+    get('note').setCustomValidity('Enter a short description of what would help you attend.');
+    get('note').reportValidity();
+    return;
+  }
+  get('review-event').textContent = events[activeEventIndex].title;
+  get('review-need').textContent = get('need').value;
+  get('review-note').textContent = note;
+  navigate('review');
+};
+get('edit-request').onclick = () => navigate('request', get('note'));
+get('confirm').onclick = () => {
+  get('confirmation-event').textContent = events[activeEventIndex].title;
+  get('confirmation-need').textContent = get('need').value;
+  get('confirmation-note').textContent = get('note').value.trim();
+  get('review-note').textContent = '';
+  get('request-form').reset();
+  updateCount();
+  navigate('confirmation');
+};
+get('finish').onclick = () => {
+  get('confirmation-note').textContent = '';
+  navigate('events',get(`event-${activeEventIndex}`));
+};
+document.querySelectorAll('header a').forEach(link => {
+  link.onclick = event => {
+    event.preventDefault();
+    get('confirmation-note').textContent = '';
+    navigate(link.hash.slice(1));
+  };
+});
+document.querySelectorAll('[data-demo]').forEach(button => {
+  button.onclick = () => navigate('events');
+});
+renderEvents();
+</script>
+</body>
+</html>
